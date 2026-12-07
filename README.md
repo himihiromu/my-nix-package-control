@@ -29,6 +29,11 @@ $ nixos-rebuild build --flake .#nixos
 `nixos/hosts/<ホスト名>/` に配置する。既存ホストのファイルは上書きしない。
 `isDesktop` は `user-options/options.nix` でホストごとに bool 値を切り替える。
 
+物理Linuxデスクトップでは `nixos/system/desktop.nix` でGVfsを有効にし、
+NemoからSMB/SFTP共有へ接続できるようにする。設定を適用してログインし直した後、
+NemoのCtrl+Lで `smb://nas.local/share/` のように入力する（サーバー名・共有名は環境に合わせる）。
+SMBのURLは `smb://` とスラッシュ2本で始め、認証にはNAS側のユーザー情報を使う。
+
 AMDデスクトップの共有・ゲーム用NTFSディスクは、マウントまたはautomountユニットが
 失敗すると、GUIログイン中のユーザーへSwayNotificationCenter経由で通知する。
 通知にはマウント先と `journalctl` の確認コマンドを表示し、同じディスクの通知は

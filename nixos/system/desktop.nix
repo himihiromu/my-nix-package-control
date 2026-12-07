@@ -42,6 +42,9 @@
   # XDG Portal
   xdg.portal.enable = true;
 
+  # Nemo network shares (SMB/SFTP)
+  services.gvfs.enable = true;
+
   # PolicyKit
   security.polkit.enable = true;
 

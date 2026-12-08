@@ -326,6 +326,15 @@ Home Manager の activation derivation 評価、インストール対象、Hyprl
 NixOS は公式サポート対象外であり、公式のネイティブ Wayland 対応も実験段階。
 対応範囲の出典: [公式 Linux アプリガイド](https://learn.chatgpt.com/docs/linux/linux-app)（確認日: 2026-10-18）。
 
+## Orca の SSH 設定（Linux）
+
+Linux の Orca は `pkgs/orca/default.nix` の起動環境で
+`ORCA_SSH_FORCE_SYSTEM_TRANSPORT=1` と `ORCA_SYSTEM_SSH_PATH`
+（Nix の OpenSSH の実行パス）を設定する。
+アプリケーションメニューと `orca-ide` コマンドのどちらから起動しても適用される。
+設定変更後はパッケージを再ビルド・適用し、Orca を通常終了してから開き直す。
+この設定は SSH の実装を切り替えるもので、接続元とサーバーの Orca のバージョン制約は残る。
+
 ## Mozc と SKK の切り替え
 
 Hyprland では **Super+Space** で Mozc と SKK を切り替える。

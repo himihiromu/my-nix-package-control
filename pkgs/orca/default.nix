@@ -2,6 +2,7 @@
   lib,
   fetchurl,
   appimageTools,
+  openssh,
 }:
 let
   pname = "orca-ide";
@@ -16,6 +17,12 @@ let
 in
 appimageTools.wrapType2 {
   inherit pname version src;
+
+  # GUI・CLIどちらの起動でも、Nixで管理するOpenSSHを使う。
+  profile = ''
+    export ORCA_SSH_FORCE_SYSTEM_TRANSPORT=1
+    export ORCA_SYSTEM_SSH_PATH=${lib.getExe openssh}
+  '';
 
   extraInstallCommands = ''
     install -Dm644 ${appimageContents}/orca-ide.desktop \

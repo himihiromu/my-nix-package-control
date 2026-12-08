@@ -10,7 +10,6 @@
     # Browser
     chromium
     firefox
-    floorp-bin
     google-chrome
 
     # AI assistant

@@ -217,6 +217,7 @@
         // nixpkgs.lib.genAttrs [ "bash-abbrev-alias" "keifu" "filetree" "takt" ] (name: pkgs.${name})
         // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
           inherit (pkgs) chatgpt orca-ide ghostty-wayland-ime;
+          orca-bots-lab = pkgs.callPackage ./pkgs/orca/lab.nix { };
         };
         devShells = import ./devshells { inherit pkgs; };
         apps.update = {

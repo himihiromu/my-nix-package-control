@@ -41,6 +41,7 @@
     pandoc
     claude-code
     codex
+    opencode
     llmfit
     ollama
     filetree

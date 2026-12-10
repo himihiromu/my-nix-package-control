@@ -2,6 +2,10 @@
 
 NixOS + Home Manager + nix-darwin + chezmoi で Linux/macOS 環境を管理する。
 
+NixOSは **nixos-unstable** を追従し、`flake.lock` でリビジョンを固定する。
+安定版のリリース番号と `system.stateVersion` は更新先の指定には使わない。
+更新・適用の手順と互換性の変更点は [NixOSの依存更新](docs/nixos-upgrade.md) を参照。
+
 ## 対象構成
 
 | 構成名 | 対象 | flakeの指定 |
@@ -452,7 +456,7 @@ Darwinでは `--system` またはその実行環境のcurrentSystemを使い、m
 
 ### Intel macOSの既存制約
 
-現在固定しているNixpkgs 26.11はx86_64-darwinをサポートしないため、
+現在使用しているNixpkgsはx86_64-darwinをサポートしないため、
 Intel macOS向けのHome Manager・nix-darwin出力は評価できない。
 構成名は残すが、利用には26.05系のNixpkgsと対応するモジュール群の別途固定が必要。
-今回の構造整理では依存バージョンを変えない。Apple Silicon向けは評価対象とする。
+Apple Silicon向けは評価対象とする。

@@ -1,17 +1,26 @@
-{ lib, fetchFromGitHub, hyprlandPlugins, meson, ninja }:
+{
+  lib,
+  fetchFromGitHub,
+  hyprlandPlugins,
+  meson,
+  ninja,
+}:
 
-# HyprExpo's upstream compatibility pin for Hyprland 0.56.1/0.56.2.
+# HyprExpo's upstream compatibility pin for Hyprland 0.57.0/0.57.1/0.57.2.
 # Build with the same nixpkgs Hyprland headers and dependencies as the host.
 hyprlandPlugins.mkHyprlandPlugin {
   pluginName = "hyprexpo";
-  version = "0-unstable-5891014";
+  version = "0-unstable-d54a70d";
   src = fetchFromGitHub {
     owner = "sandwichfarm";
     repo = "hyprexpo";
-    rev = "5891014c611e1bd56d0121143f0221d46b5c0967";
-    hash = "sha256-86gJ8YixG+FeEcnkGHc0O3eCemoDLe9/cOa21VZKdQM=";
+    rev = "d54a70dcb75bd6812dc4609815e57943eafa8f51";
+    hash = "sha256-/TcwCR4oiCwCFgKq/VpSdjE1uJ/DZKzl3r8xfj8Zup4=";
   };
-  nativeBuildInputs = [ meson ninja ];
+  nativeBuildInputs = [
+    meson
+    ninja
+  ];
   doCheck = true;
   meta = {
     description = "Workspace overview for Hyprland";

@@ -3,6 +3,23 @@
 {
   # Windows NTFS volumes shared with NixOS.
   fileSystems = {
+    # C: Windows system drive
+    "/mnt/windows-c" = {
+      device = "/dev/disk/by-uuid/141AF3FF1AF3DBA4";
+      fsType = "ntfs3";
+      options = [
+        "rw"
+        "uid=1000"
+        "gid=100"
+        "fmask=0133"
+        "dmask=0022"
+        "windows_names"
+        "noatime"
+        "nofail"
+        "x-systemd.automount"
+      ];
+    };
+
     # Minecraft 移行元の NTFS ディスク。元データ保護のため読み取り専用。
     "/mnt/minecraft" = {
       device = "/dev/disk/by-uuid/5AB4A333B4A31115";

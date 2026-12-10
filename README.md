@@ -339,6 +339,54 @@ Linux の Orca は `pkgs/orca/default.nix` の起動環境で
 設定変更後はパッケージを再ビルド・適用し、Orca を通常終了してから開き直す。
 この設定は SSH の実装を切り替えるもので、接続元とサーバーの Orca のバージョン制約は残る。
 
+## Orca Bots の利用と更新（Linux）
+
+`orca-bots-lab` は Bots 対応版の Orca を既存の設定・会話履歴で起動するランチャー。
+通常の `orca-ide` と同じ `${XDG_CONFIG_HOME:-$HOME/.config}/orca` を使う。
+同じユーザーのファイルやエージェント認証を使うため、権限を隔離するサンドボックスではない。
+本体は `pkgs/orca/default.nix`、ランチャーは `pkgs/orca/lab.nix` で管理する。
+
+```sh
+# 未導入の場合
+nix profile add .#orca-ide .#orca-bots-lab
+orca-ide
+```
+
+アプリケーションメニューの **Orca** と **Orca Bots Lab**、または `orca-bots-lab` からも起動できる。
+ユーザープロファイルの `orca-ide` がシステム側の旧版に優先する。
+切り替え後は稼働中の Orca を通常終了してから開き直す。OSの再起動は不要。
+CLI も同じ既存プロファイルを対象にする。
+
+```sh
+orca-bots-lab status --json
+orca-bots-lab bot list --json
+```
+
+初回は先にチャットの既定権限を **Ask for approval** に変更してから Codex の Bot を1体作る。
+作成後も Bot 自身の権限を **Ask for approval**、依頼者を自分だけに設定して確認する。
+Slack・GitHub・Google・MCP等の接続、定期実行、Look around、Memory upkeep は有効にせず、
+機密を含まない内容の要約から手動で試す。認証は既存の Codex のものを利用する。
+
+パッケージのバージョンとハッシュはローカル定義に固定しているため、
+`nix flake update` だけでは Orca 本体の版は変わらない。
+定義を更新してから `nix profile upgrade orca-ide orca-bots-lab` でユーザー用パッケージを更新する。
+ユーザー用パッケージを外す場合はアプリを閉じ、`nix profile remove orca-ide orca-bots-lab` を実行する。
+設定・会話・Botのファイルは残る。新版で移行されたデータを旧版でそのまま開かず、
+旧版へ戻す場合は切り替え前のバックアップを使う。
+
+2026-11-23 に既存の Orca 設定と Codex/Claude の保存済み会話・設定を
+`~/.local/state/orca-backups/<UTC日時>/` へ保存し、ハッシュとデータベースの整合性を検査した。
+Codex の再取得可能な packages/cache/.tmp/tmp と実行時のロック・IPCはバックアップから除外した。
+以前の試用プロファイル `~/.config/orca-bots-lab` は残しており、既存プロファイルへは統合していない。
+
+確認日: 2026-11-23。1.4.271 のビルド・別プロファイルでの起動は確認済み。
+通常の起動先と `orca-bots-lab` を既存プロファイルへ揃えた。
+既存プロファイルでの新版起動・セッション復元は、ユーザーによるアプリ再起動後に確認する。
+Bot の作成・応答・承認待ちの実験は未実施。
+出典: [Bots quickstart](https://api.onorca.dev/docs/bots)、
+[Bot security](https://api.onorca.dev/docs/bots/security)、
+[公式リリース](https://github.com/stablyai/orca/releases/tag/v1.4.271)。
+
 ## Mozc と SKK の切り替え
 
 Hyprland では **Super+Space** で Mozc と SKK を切り替える。

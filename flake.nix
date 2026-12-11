@@ -57,7 +57,7 @@
     }@inputs:
     let
       options = import ./lib/validate-options.nix (import local-options);
-      inherit (options) username isDesktop;
+      inherit (options) username isDesktop pcType;
       # Explicit in chezmoi's input; --impure remains a migration fallback.
       localSystem =
         options.system or (builtins.currentSystem
@@ -83,13 +83,14 @@
           system ? "x86_64-linux",
           username ? options.username,
           isDesktop ? options.isDesktop,
+          pcType ? options.pcType,
           homeProfiles ? options.homeProfiles or null,
         }:
         nixpkgs.lib.nixosSystem {
           system = system;
           modules = [
             {
-              _module.args = { inherit username isDesktop isWsl; };
+              _module.args = { inherit username isDesktop isWsl pcType; };
               # NixOS 経由の Home Manager は useGlobalPkgs により
               # システムの pkgs を使うため、同じ overlay を適用する。
               nixpkgs.overlays = overlays;
@@ -106,7 +107,7 @@
                   isWsl
                   system
                   ;
-                inherit homeProfiles;
+                inherit homeProfiles pcType;
               };
               home-manager.users.${username} = ./home-manager/default.nix;
             }
@@ -130,6 +131,7 @@
           system,
           username ? options.username,
           isDesktop ? options.isDesktop,
+          pcType ? options.pcType,
           homeProfiles ? options.homeProfiles or null,
         }:
         home-manager.lib.homeManagerConfiguration {
@@ -142,7 +144,7 @@
               isDesktop
               system
               ;
-            inherit homeProfiles;
+            inherit homeProfiles pcType;
           };
           modules = [ ./home-manager/default.nix ];
         };
@@ -157,6 +159,7 @@
               isDesktop
               system
               ;
+            inherit pcType;
           };
           modules = [
             { system.primaryUser = username; }

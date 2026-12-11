@@ -1,10 +1,11 @@
 # nix eval --impure --json 'path:.#nixosConfigurations' \
 #   --override-input local-options path:/path/to/options.nix \
-#   --apply 'p: import ./tests/check-wsl.nix { configurations = p; username = "nixos"; isDesktop = false; }'
+#   --apply 'p: import ./tests/check-wsl.nix { configurations = p; username = "nixos"; isDesktop = false; pcType = "private_pc"; }'
 {
   configurations,
   username,
   isDesktop,
+  pcType,
 }:
 let
   wsl = configurations.nixos-wsl.config;
@@ -51,7 +52,9 @@ assert
   || home.home.file
   ? ".zed_server/${configurations.nixos-wsl.pkgs.zed-editor.remoteServerExecutableName}";
 assert builtins.elem "git" names;
-assert builtins.elem "codex" names;
+# privateなCLIエージェント（codex・opencode・antigravity-cli）はbase profileに含めるため、
+# 社用PCではpcType=office_pcで除外し、プライベートPCでは含む。
+assert builtins.all (n: (pcType != "office_pc") == (builtins.elem n names)) [ "codex" "opencode" "antigravity-cli" ];
 assert builtins.elem "bruno" names == isDesktop;
 assert builtins.elem "chatgpt" names == isDesktop;
 {

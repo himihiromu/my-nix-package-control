@@ -4,6 +4,7 @@
   isDesktop,
   isWsl ? false,
   homeProfiles ? null,
+  pcType ? "private_pc",
   inputs,
   ...
 }:
@@ -17,6 +18,7 @@ in
 {
   imports = map (name: ./profiles + "/${name}.nix") selected;
   _module.args.guiApps = builtins.elem "gui-apps" selected;
+  _module.args.pcType = pcType;
   home = {
     inherit username;
     homeDirectory =

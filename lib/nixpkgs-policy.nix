@@ -9,6 +9,7 @@
       [
         "zsh-abbr"
         "claude-code"
+        "antigravity-cli"
         "vscode"
         "google-chrome"
         "chatgpt"

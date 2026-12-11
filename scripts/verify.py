@@ -38,7 +38,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix="nix-verify-") as directory:
         options = Path(directory) / "options.nix"
-        options.write_text('{ username = "nix-test"; isDesktop = ' + str(args.desktop).lower() + '; system = ' + json.dumps(system) + '; }\n')
+        options.write_text('{ username = "nix-test"; isDesktop = ' + str(args.desktop).lower() + '; system = ' + json.dumps(system) + '; pcType = "private_pc"; }\n')
         flags = ["--no-write-lock-file", "--override-input", "local-options", "path:" + str(options)]
         root = "path:" + str(ROOT)
         # Every build stage starts by checking the selected evaluation.

@@ -8,48 +8,53 @@
 let
   inherit (pkgs) lib;
   assertion = name: result: builtins.deepSeq result (pkgs.runCommand name { } "touch $out");
-  configurations = isDesktop: {
-    nixos = mkNixos {
-      hostModule = ../nixos/hosts/nixos;
-      inherit isDesktop;
-      username = "nix-test";
-      homeProfiles = null;
+  configurations =
+    {
+      isDesktop,
+      pcType,
+    }:
+    {
+      nixos = mkNixos {
+        hostModule = ../nixos/hosts/nixos;
+        inherit isDesktop pcType;
+        username = "nix-test";
+        homeProfiles = null;
+      };
+      macbook-air = mkNixos {
+        hostModule = ../nixos/hosts/macbook-air;
+        inherit isDesktop pcType;
+        username = "nix-test";
+        homeProfiles = null;
+      };
+      nixos-wsl = mkNixos {
+        hostModule = ../nixos/hosts/nixos-wsl;
+        inherit isDesktop pcType;
+        username = "nix-test";
+        isWsl = true;
+        homeProfiles = null;
+      };
     };
-    macbook-air = mkNixos {
-      hostModule = ../nixos/hosts/macbook-air;
-      inherit isDesktop;
-      username = "nix-test";
-      homeProfiles = null;
-    };
-    nixos-wsl = mkNixos {
-      hostModule = ../nixos/hosts/nixos-wsl;
-      inherit isDesktop;
-      username = "nix-test";
-      isWsl = true;
-      homeProfiles = null;
-    };
-  };
   wsl =
-    isDesktop:
+    {
+      isDesktop,
+      pcType,
+    }:
     import ./check-wsl.nix {
-      inherit isDesktop;
-      configurations = configurations isDesktop;
+      inherit isDesktop pcType;
+      configurations = configurations { inherit isDesktop pcType; };
       username = "nix-test";
     };
-  gui =
+  mkHome =
+    pcType:
+    homeProfiles:
     (mkHomeWith {
       inherit system;
       username = "nix-test";
       isDesktop = false;
-      homeProfiles = [ "gui-apps" ];
+      inherit pcType homeProfiles;
     }).config;
-  game =
-    (mkHomeWith {
-      inherit system;
-      username = "nix-test";
-      isDesktop = false;
-      homeProfiles = [ "gaming" ];
-    }).config;
+  gui = mkHome "private_pc" [ "gui-apps" ];
+  game = mkHome "private_pc" [ "gaming" ];
   names = c: map (p: p.pname or p.name) c.home.packages;
   independent =
     assert gui.programs.zed-editor.enable;
@@ -60,9 +65,30 @@ let
     assert !game.programs.zed-editor.enable;
     assert !(builtins.elem "chatgpt" (names game));
     true;
+  # 社用PCではprivateなCLIエージェント（codex等）をインストールしないこと。
+  # base profileは常に含まれるため、private_cli_tools_checkではbaseのみを選ぶ。
+  office = mkHome "office_pc" [ ];
+  private = mkHome "private_pc" [ ];
+  # office / private の home.packages を集約して比較する。
+  privateCliToolNames = [ "codex" "opencode" "antigravity-cli" ];
+  officeHasNoPrivateCliTools =
+    let
+      officeNames = names office;
+    in
+    lib.all (n: !lib.elem n officeNames) privateCliToolNames;
+  privateHasPrivateCliTools =
+    let
+      privateNames = names private;
+    in
+    lib.all (n: lib.elem n privateNames) privateCliToolNames;
   python = pkgs.python3.withPackages (ps: [ ps.websockets ]);
 in
 {
+  office-private-cli = assertion "office-private-cli-check" (
+    assert officeHasNoPrivateCliTools;
+    assert privateHasPrivateCliTools;
+    true
+  );
   local-options = assertion "local-options-check" (import ./check-local-options.nix);
   unfree-policy = assertion "unfree-policy-check" (
     let
@@ -100,11 +126,11 @@ in
   '';
 }
 // lib.optionalAttrs (system == "x86_64-linux") {
-  wsl-cli = assertion "wsl-cli-check" (wsl false);
-  wsl-desktop = assertion "wsl-desktop-check" (wsl true);
+  wsl-cli = assertion "wsl-cli-check" (wsl { isDesktop = false; pcType = "private_pc"; });
+  wsl-desktop = assertion "wsl-desktop-check" (wsl { isDesktop = true; pcType = "private_pc"; });
   overlays = assertion "nixos-overlay-check" (
     import ./check-nixos-overlays.nix {
-      configurations = configurations false;
+      configurations = configurations { isDesktop = false; pcType = "private_pc"; };
       username = "nix-test";
     }
   );

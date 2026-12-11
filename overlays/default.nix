@@ -6,5 +6,6 @@ final: prev: {
   chatgpt = final.callPackage ../pkgs/chatgpt { };
   orca-ide = final.callPackage ../pkgs/orca { };
   ghostty-wayland-ime = final.callPackage ../pkgs/ghostty-wayland-ime { };
+  antigravity-cli = final.callPackage ../pkgs/antigravity-cli { };
   takt = final.callPackage ../pkgs/takt { inherit inputs; };
 }

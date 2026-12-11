@@ -49,7 +49,7 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
     # アーカイブにはantigravityバイナリ1つのみ。agyとして配置する。
-    gnutar xzf "$src"
+    ${gnutar}/bin/tar xzf "$src"
     mkdir -p $out/bin
     mv antigravity $out/bin/agy
     runHook postInstall

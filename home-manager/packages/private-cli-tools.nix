@@ -4,6 +4,7 @@
 # 新しいCLIエージェントを追加する場合はここに1行追加する（例: pkgs.openclaw）。
 [
   pkgs.codex
+  pkgs.crush
   pkgs.opencode
   pkgs.antigravity-cli
 ]

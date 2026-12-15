@@ -45,8 +45,7 @@ let
       username = "nix-test";
     };
   mkHome =
-    pcType:
-    homeProfiles:
+    pcType: homeProfiles:
     (mkHomeWith {
       inherit system;
       username = "nix-test";
@@ -70,7 +69,12 @@ let
   office = mkHome "office_pc" [ ];
   private = mkHome "private_pc" [ ];
   # office / private の home.packages を集約して比較する。
-  privateCliToolNames = [ "codex" "opencode" "antigravity-cli" ];
+  privateCliToolNames = [
+    "codex"
+    "crush"
+    "opencode"
+    "antigravity-cli"
+  ];
   officeHasNoPrivateCliTools =
     let
       officeNames = names office;
@@ -99,6 +103,7 @@ in
       };
     in
     assert !(common.allowUnfreePredicate { pname = "not-approved"; });
+    assert common.allowUnfreePredicate { pname = "crush"; };
     assert common.allowUnfreePredicate {
       pname = "codex";
       name = "Industrial-1.7.10-Trial-assets.tar.gz";
@@ -126,11 +131,20 @@ in
   '';
 }
 // lib.optionalAttrs (system == "x86_64-linux") {
-  wsl-cli = assertion "wsl-cli-check" (wsl { isDesktop = false; pcType = "private_pc"; });
-  wsl-desktop = assertion "wsl-desktop-check" (wsl { isDesktop = true; pcType = "private_pc"; });
+  wsl-cli = assertion "wsl-cli-check" (wsl {
+    isDesktop = false;
+    pcType = "private_pc";
+  });
+  wsl-desktop = assertion "wsl-desktop-check" (wsl {
+    isDesktop = true;
+    pcType = "private_pc";
+  });
   overlays = assertion "nixos-overlay-check" (
     import ./check-nixos-overlays.nix {
-      configurations = configurations { isDesktop = false; pcType = "private_pc"; };
+      configurations = configurations {
+        isDesktop = false;
+        pcType = "private_pc";
+      };
       username = "nix-test";
     }
   );

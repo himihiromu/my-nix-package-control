@@ -50,11 +50,15 @@ assert home.programs.zed-editor.enable == isDesktop;
 assert
   isDesktop
   || home.home.file
-  ? ".zed_server/${configurations.nixos-wsl.pkgs.zed-editor.remoteServerExecutableName}";
+    ? ".zed_server/${configurations.nixos-wsl.pkgs.zed-editor.remoteServerExecutableName}";
 assert builtins.elem "git" names;
-# privateなCLIエージェント（codex・opencode・antigravity-cli）はbase profileに含めるため、
-# 社用PCではpcType=office_pcで除外し、プライベートPCでは含む。
-assert builtins.all (n: (pcType != "office_pc") == (builtins.elem n names)) [ "codex" "opencode" "antigravity-cli" ];
+# 個人用のCLIエージェントは社用PCのbase profileから除外する。
+assert builtins.all (n: (pcType != "office_pc") == (builtins.elem n names)) [
+  "codex"
+  "crush"
+  "opencode"
+  "antigravity-cli"
+];
 assert builtins.elem "bruno" names == isDesktop;
 assert builtins.elem "chatgpt" names == isDesktop;
 {

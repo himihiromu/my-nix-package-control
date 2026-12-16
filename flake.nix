@@ -146,7 +146,13 @@
               ;
             inherit homeProfiles pcType;
           };
-          modules = [ ./home-manager/default.nix ];
+          modules = [
+            ./home-manager/default.nix
+          ]
+          # NixOSではシステム側のvirtualisation.dockerを使うため、単体利用時のみ読み込む
+          ++ nixpkgs.lib.optionals (nixpkgs.lib.hasSuffix "-linux" system) [
+            ./home-manager/standalone/docker-rootless.nix
+          ];
         };
       mkDarwin =
         system:

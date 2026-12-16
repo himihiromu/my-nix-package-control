@@ -63,6 +63,9 @@ let
     assert game.programs.prismlauncher.enable;
     assert !game.programs.zed-editor.enable;
     assert !(builtins.elem "chatgpt" (names game));
+    # Home Manager単体（非NixOSのLinux）ではrootless Dockerをユーザーサービスで起動する
+    assert gui.systemd.user.services ? docker;
+    assert gui.home.sessionVariables ? DOCKER_HOST;
     true;
   # 社用PCではprivateなCLIエージェント（codex等）をインストールしないこと。
   # base profileは常に含まれるため、private_cli_tools_checkではbaseのみを選ぶ。

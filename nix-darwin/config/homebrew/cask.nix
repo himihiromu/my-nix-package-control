@@ -1,6 +1,5 @@
 {
   installPackages = [
-    "cursor"
     "clipy"
     "claude"
     "raycast"
@@ -9,15 +8,12 @@
     "aquaskk"
     "chrome-remote-desktop-host"
     "stablyai/orca/orca"
-    "stoplight-studio"
     "firefox"
     "visual-studio-code"
     "floorp"
     "vivaldi"
     "geektool"
-    "warp"
     "gimp"
-    "wave"
     "google-chrome"
     "zed"
     "google-japanese-ime"

@@ -16,6 +16,7 @@
     "gimp"
     "google-chrome"
     "zed"
+    "wezterm"
     "google-japanese-ime"
     "zoom"
     "stablyai/orca/orca"

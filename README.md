@@ -127,6 +127,8 @@ Prism Launcher と Prismix で Vanilla（Minecraft **26.3 / Java 25**、メモ�
 $ sudo nix run nix-darwin -- switch --flake .#mac-config
 ```
 
+`isDesktop = true` の macOS では、nix-darwin が Homebrew cask 経由で WezTerm を導入します。
+
 ## Home Manager（単体）
 
 ```shell
@@ -461,7 +463,7 @@ local-optionsの `homeProfiles` を省略すると、従来の `isDesktop` / OS 
 | profile | 内容 |
 | --- | --- |
 | base | CLI・シェル・Neovim・Takt・Zedリモート接続 |
-| gui-apps | GUIアプリ・Bruno・WezTerm・Zed。Linuxでは汎用マルチメディアツールも含む |
+| gui-apps | GUIアプリ・Bruno・Zed。LinuxではWezTermと汎用マルチメディアツールも含む |
 | hyprland-tools | Hyprland関連パッケージ。従来のWSL構成の互換用にも利用 |
 | hyprland | 上記ツールとセッション設定・Waybar・壁紙・ロック |
 | gaming | Heroic・Minecraft |

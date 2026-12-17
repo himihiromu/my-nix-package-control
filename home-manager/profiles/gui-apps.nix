@@ -6,8 +6,5 @@
 }:
 {
   imports = inputs.nixpkgs.lib.optional (inputs.nixpkgs.lib.hasSuffix "-linux" system) ../linux;
-  home.packages = [
-    pkgs.bruno
-    pkgs.wezterm
-  ];
+  home.packages = [ pkgs.bruno ];
 }

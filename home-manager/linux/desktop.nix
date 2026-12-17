@@ -3,6 +3,7 @@
   home.packages = with pkgs; [
     # Terminal
     ghostty-wayland-ime
+    wezterm
 
     # Launcher
     vicinae

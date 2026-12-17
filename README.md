@@ -461,7 +461,7 @@ local-optionsの `homeProfiles` を省略すると、従来の `isDesktop` / OS 
 | profile | 内容 |
 | --- | --- |
 | base | CLI・シェル・Neovim・Takt・Zedリモート接続 |
-| gui-apps | GUIアプリ・Bruno・Zed。Linuxでは汎用マルチメディアツールも含む |
+| gui-apps | GUIアプリ・Bruno・WezTerm・Zed。Linuxでは汎用マルチメディアツールも含む |
 | hyprland-tools | Hyprland関連パッケージ。従来のWSL構成の互換用にも利用 |
 | hyprland | 上記ツールとセッション設定・Waybar・壁紙・ロック |
 | gaming | Heroic・Minecraft |

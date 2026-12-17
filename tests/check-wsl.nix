@@ -60,6 +60,7 @@ assert builtins.all (n: (pcType != "office_pc") == (builtins.elem n names)) [
   "antigravity-cli"
 ];
 assert builtins.elem "bruno" names == isDesktop;
+assert builtins.elem "wezterm" names == isDesktop;
 assert builtins.elem "chatgpt" names == isDesktop;
 {
   wsl = wsl.system.build.toplevel.drvPath;

@@ -60,9 +60,11 @@ let
     assert !(gui.programs.prismlauncher.enable or false);
     assert !gui.wayland.windowManager.hyprland.enable;
     assert builtins.elem "chatgpt" (names gui);
+    assert builtins.elem "wezterm" (names gui);
     assert game.programs.prismlauncher.enable;
     assert !game.programs.zed-editor.enable;
     assert !(builtins.elem "chatgpt" (names game));
+    assert !(builtins.elem "wezterm" (names game));
     # Home Manager単体（非NixOSのLinux）ではrootless Dockerをユーザーサービスで起動する
     assert gui.systemd.user.services ? docker;
     assert gui.home.sessionVariables ? DOCKER_HOST;

@@ -129,6 +129,34 @@ $ sudo nix run nix-darwin -- switch --flake .#mac-config
 
 `isDesktop = true` の macOS では、nix-darwin が Homebrew cask 経由で WezTerm を導入します。
 
+### dockless を Lima と併用する
+
+`isDesktop = true` の Apple Silicon 構成では、nix-darwin が
+[公式 cask](https://github.com/tnayuki/homebrew-dockless/blob/main/Casks/dockless.rb)から
+dockless を導入します。macOS 26 以降と、`~/.dockless` を置く APFS ボリュームが必要です。
+
+上の手順で nix-darwin を適用したあと、Mac のログインユーザーで LaunchAgent と Docker context を登録します。
+`dockless` context がすでにある場合は、`docker context inspect dockless` でソケットを確認し、作成コマンドを省略してください。
+
+```shell
+dockless service install
+docker context create dockless --docker "host=unix://$HOME/.dockless/docker.sock"
+docker --context dockless run --rm alpine:3.22 uname -m
+```
+
+`aarch64` が表示されれば起動できています。Compose プロジェクトのディレクトリで実行します。
+
+```shell
+docker --context dockless compose up -d
+docker --context dockless compose ps
+docker --context dockless compose down
+```
+
+接続先はコマンドごとに `--context dockless` で指定します。通常の `docker` コマンドは既存の Lima 設定を使えます。
+両方で同じホストポートを公開する場合は、先に一方を停止するか、ポート番号を変えてください。
+`docker compose version` が失敗する場合は、`$(brew --prefix)/lib/docker/cli-plugins` の展開先を
+`~/.docker/config.json` の既存の `cliPluginsExtraDirs` に追加してください。
+
 ## Home Manager（単体）
 
 ```shell

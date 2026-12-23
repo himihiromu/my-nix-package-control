@@ -1,3 +1,4 @@
+{ lib, isAppleSilicon }:
 {
   installPackages = [
     "clipy"
@@ -20,5 +21,8 @@
     "google-japanese-ime"
     "zoom"
     "stablyai/orca/orca"
-  ];
+  ] ++ lib.optional isAppleSilicon {
+    name = "tnayuki/dockless/dockless";
+    trusted = true;
+  };
 }

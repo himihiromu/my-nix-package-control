@@ -1,6 +1,8 @@
 { pkgs, isDesktop, ... }:
 let
-  installPackages = (import ./cask.nix).installPackages;
+  inherit (pkgs) lib;
+  isAppleSilicon = pkgs.stdenv.hostPlatform.isAarch64;
+  installPackages = (import ./cask.nix { inherit lib isAppleSilicon; }).installPackages;
 in
 {
   homebrew = {
@@ -13,10 +15,9 @@ in
     caskArgs = {
       appdir = "~/Applications";
     };
-    # Orca は Homebrew 本体ではなくサードパーティ tap で配布されている
     taps = [
       "stablyai/orca"
-    ];
+    ] ++ lib.optional (isDesktop && isAppleSilicon) "tnayuki/dockless";
     casks = (if isDesktop then installPackages else []);
     masApps = {
       RunCat = 6757801838;

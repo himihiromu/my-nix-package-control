@@ -21,6 +21,7 @@ in
       curl
       chezmoi
       mise
+      nh
       wireguard-tools
       wireguard-go
       (net-tools.overrideAttrs (old: {
